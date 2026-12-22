@@ -55,3 +55,10 @@ Demo credentials (public, safe to commit):
 ### Status codes learnt
 - 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found
 - 2xx = success, 4xx = client error, 5xx = server error
+
+### Pre-request scripts
+- Generated a unique email with Date.now() so create-user tests can run again and again without 409 Conflict
+- Used Postman dynamic variables ({{$randomFirstName}}, {{$randomEmail}}) for ready-made random data
+- Scripts are for computed data (dates, totals, conditions); dynamic variables are for simple random values
+- Built an HMAC-SHA256 signature in a pre-request script using Web Crypto (crypto.subtle), sent as X-Signature header with a timestamp to prevent replay attacks
+- CryptoJS is deprecated in Postman; Web Crypto is the current way
