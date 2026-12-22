@@ -26,11 +26,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dummyjson.com/auth/me",
-              "protocol": "https",
+              "raw": "{{baseUrl}}/auth/me",
               "host": [
-                "dummyjson",
-                "com"
+                "{{baseUrl}}"
               ],
               "path": [
                 "auth",
@@ -46,7 +44,6 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "const body = pm.response.json();",
                   "",
@@ -55,7 +52,10 @@
                   "    pm.expect(body.accessToken).to.be.a('string');",
                   "});",
                   "pm.collectionVariables.set(\"accessToken\", body.accessToken);"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -64,7 +64,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"username\": \"emilys\",\n    \"password\": \"emilyspass\"\n}",
+              "raw": "{\n    \"username\": \"{{username}}\",\n    \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -72,11 +72,9 @@
               }
             },
             "url": {
-              "raw": "https://dummyjson.com/auth/login",
-              "protocol": "https",
+              "raw": "{{baseUrl}}/auth/login",
               "host": [
-                "dummyjson",
-                "com"
+                "{{baseUrl}}"
               ],
               "path": [
                 "auth",
@@ -144,14 +142,16 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "const expected = Number(pm.iterationData.get(\"expectedStatus\"));",
                   "",
                   "pm.test(\"Status is according to data file\", function(){",
                   "    pm.response.to.have.status(expected);",
                   "})"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -168,11 +168,9 @@
               }
             },
             "url": {
-              "raw": "https://dummyjson.com/auth/login",
-              "protocol": "https",
+              "raw": "{{baseUrl}}/auth/login",
               "host": [
-                "dummyjson",
-                "com"
+                "{{baseUrl}}"
               ],
               "path": [
                 "auth",
@@ -183,11 +181,231 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "CRUD Flow",
+      "item": [
+        {
+          "name": "05 - Create Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Product Created\", function(){",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"productID\", body.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Karan Test Product\",\n    \"price\": 890\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Get Product by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Found the product\", function(){",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Found the same product which created recently\", function(){",
+                  "    pm.expect(body.id).to.eql(Number(pm.collectionVariables.get(\"productID\")));",
+                  "})",
+                  "",
+                  "",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Karan Test Product\",\n    \"price\": 890\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 - Update Product Price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Product is updated\", function(){",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Price is updated\", function(){",
+                  "    pm.expect(body.price).to.eql(1237);",
+                  "})",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"price\": 1237\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 - Delete Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Product Deleted\", function(){",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Delete flag is true\", function(){",
+                  "    pm.expect(body.isDeleted).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Karan Test Product\",\n    \"price\": 890\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productID}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
     }
   ],
   "variable": [
     {
       "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "productID",
       "value": ""
     }
   ]
