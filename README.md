@@ -30,9 +30,4 @@ Demo credentials (public, safe to commit):
 - `solutions/` — model answers with Postman scripts and Playwright API snippets
 - `data/users.csv`, `data/login-cases.json` — ready-to-use data files for data-driven runs
 
-## How to practise
 
-1. Read the question, answer it aloud like an interview (2 minutes max).
-2. Hit the endpoint in Postman and verify your answer against the real response.
-3. Compare with the model answer in `solutions/`.
-4. Automate one scenario per day in Playwright's `request` context.
