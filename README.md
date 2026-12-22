@@ -62,3 +62,10 @@ Demo credentials (public, safe to commit):
 - Scripts are for computed data (dates, totals, conditions); dynamic variables are for simple random values
 - Built an HMAC-SHA256 signature in a pre-request script using Web Crypto (crypto.subtle), sent as X-Signature header with a timestamp to prevent replay attacks
 - CryptoJS is deprecated in Postman; Web Crypto is the current way
+
+### Schema validation (AJV)
+- Validated the full response structure with one JSON schema instead of checking fields one by one
+- Schema covers required fields, types, minimum values, email format and nested objects (address, company)
+- Broke the schema on purpose (id as string) to see the error message — AJV reports exactly which field failed and why
+- This is the base of contract testing: if the backend changes the response shape, the test fails
+- Next: enum and additionalProperties on the product schema
