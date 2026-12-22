@@ -28,3 +28,30 @@ Demo credentials (public, safe to commit):
   schema checks on GET user, login with token saved to a collection variable,
   protected endpoint with Bearer token, and wrong-token negative test (401).
 - - `data/login-cases.json` — data file I wrote for data-driven login tests (4 cases: valid, wrong password, unknown user, empty password), run via Postman Runner with expected-status assertions.
+
+## What I have practised so far
+
+### Normal API testing
+- Status code and schema checks on GET user (id is a number, email format is valid)
+
+### Authentication
+- Logged in and saved the token to a collection variable
+- Called the protected endpoint (/auth/me) with the Bearer token
+- Negative test: wrong token returns 401
+
+### Data-driven testing
+- One login request driven by a data file with 4 cases (valid, wrong password, unknown user, empty password)
+- Expected status also comes from the data file
+- Run through the Postman Runner
+
+### Environments
+- baseUrl and credentials kept in environment variables, not inside requests
+- Variable priority: data file > environment > collection > global
+
+### Request chaining / CRUD flow
+- Create product, save the returned ID, then Read, Update price and Delete using that ID
+- DummyJSON is a fake API and does not persist created products, so ID-based steps fail there. The flow is correct; that is a limitation of the demo API.
+
+### Status codes learnt
+- 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found
+- 2xx = success, 4xx = client error, 5xx = server error
