@@ -24,10 +24,6 @@ Demo credentials (public, safe to commit):
 
 ## What's inside
 
-- `exercises/01-normal-api-testing.md` — status codes, schema, CRUD, pagination, error handling
-- `exercises/02-authentication-testing.md` — token flows, expiry, negative auth, role checks
-- `exercises/03-data-driven-testing.md` — CSV/JSON-driven cases, boundary data, negative data sets
-- `solutions/` — model answers with Postman scripts and Playwright API snippets
-- `data/users.csv`, `data/login-cases.json` — ready-to-use data files for data-driven runs
-
-
+- `postman/API-Practice.postman_collection.json` — Postman collection I built by hand:
+  schema checks on GET user, login with token saved to a collection variable,
+  protected endpoint with Bearer token, and wrong-token negative test (401).
