@@ -4,7 +4,7 @@ By Kiran Wani · Senior Automation QA Engineer, 7+ years
 
 Healthcare · Travel · Insurance · E-commerce · [LinkedIn](https://www.linkedin.com/in/kiran-wani-8690ab172)
 
-A hands-on API testing practice set built for a 7+ years automation QA profile:
+A hands-on API testing practice set:
 normal API testing, authentication testing and data-driven testing — each topic
 with real-life interview-style questions, model answers, and **working public
 endpoints** you can hit right now in Postman or Playwright.
