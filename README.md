@@ -27,3 +27,4 @@ Demo credentials (public, safe to commit):
 - `postman/API-Practice.postman_collection.json` — Postman collection I built by hand:
   schema checks on GET user, login with token saved to a collection variable,
   protected endpoint with Bearer token, and wrong-token negative test (401).
+- - `data/login-cases.json` — data file I wrote for data-driven login tests (4 cases: valid, wrong password, unknown user, empty password), run via Postman Runner with expected-status assertions.

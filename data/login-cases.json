@@ -1,0 +1,26 @@
+[
+    {
+        "id": "valid-login",
+        "username": "emilys",
+        "password": "emilyspass",
+        "expectedStatus": 200
+    },
+    {
+        "id": "wrong-password",
+        "username": "emilys",
+        "password": "galatpassword",
+        "expectedStatus": 400
+    },
+    {
+        "id": "unknown-user",
+        "username": "koi-nahi-hai",
+        "password": "emilyspass",
+        "expectedStatus": 400
+    },
+    {
+        "id": "empty-password",
+        "username": "emilys",
+        "password": "",
+        "expectedStatus": 400
+    }
+]
