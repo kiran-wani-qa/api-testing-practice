@@ -513,6 +513,82 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Schema Validation",
+      "item": [
+        {
+          "name": "11 - User Schema AJV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const Ajv = require(\"ajv\");",
+                  "const ajv = new Ajv();",
+                  "",
+                  "const schema = {",
+                  "    type: \"object\",",
+                  "    required: [\"id\", \"name\", \"username\", \"email\", \"address\", \"company\"],",
+                  "    properties: {",
+                  "        id: { type: \"integer\", minimum: 1 },",
+                  "        name: { type: \"string\", minLength: 1 },",
+                  "        username: { type: \"string\" },",
+                  "        email: { type: \"string\", format: \"email\"},",
+                  "        address: {",
+                  "            type: \"object\",",
+                  "            required: [\"street\", \"city\", \"zipcode\" ],",
+                  "            properties: {",
+                  "                street: { type: \"string\"},",
+                  "                city: { type: \"string\" },",
+                  "                zipcode: { type: \"string\"}",
+                  "            }",
+                  "        },",
+                  "        company: {",
+                  "            type: \"object\",",
+                  "            required: [\"name\"],",
+                  "            properties: {",
+                  "                name: { type: \"string\" }",
+                  "            }",
+                  "        }",
+                  "    }",
+                  "};",
+                  "",
+                  "const validate = ajv.compile(schema);",
+                  "const body = pm.response.json();",
+                  "const valid = validate(body);",
+                  "",
+                  "pm.test(\"Response is equals to Schema\", function(){",
+                  "    pm.expect(valid, JSON.stringify(validate.errors)).to.eql(true);",
+                  "})",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/users/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "event": [
