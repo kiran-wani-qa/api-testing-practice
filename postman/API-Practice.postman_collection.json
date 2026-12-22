@@ -371,6 +371,146 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "09 - Create User Unique",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const uniqueEmail = \"karan\" + Date.now() + \"@test.com\";",
+                  "pm.collectionVariables.set(\"uniqueEmail\", uniqueEmail);",
+                  "",
+                  "pm.test(\"User Created\", function(){",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstName\": \"{{$randomFirstName}}\",\n    \"lastName\": \"{{$randomLastName}}\",\n    \"email\": \"{{uniqueEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 - Signed Request",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const secretKey = \"meri-secret-key\";",
+                  "const amount = 1000;",
+                  "const timestamp = Date.now().toString();",
+                  "const dataToSign = amount + \"|\" + timestamp;",
+                  "",
+                  "const encoder = new TextEncoder();",
+                  "",
+                  "const key = await crypto.subtle.importKey(",
+                  "    \"raw\",",
+                  "    encoder.encode(secretKey),",
+                  "    { name: \"HMAC\", hash: \"SHA-256\" },",
+                  "    false,",
+                  "    [\"sign\"]",
+                  ");",
+                  "",
+                  "const signatureBuffer = await crypto.subtle.sign(",
+                  "    \"HMAC\",",
+                  "    key,",
+                  "    encoder.encode(dataToSign)",
+                  ");",
+                  "",
+                  "const signature = Array.from(new Uint8Array(signatureBuffer))",
+                  "    .map(b => b.toString(16).padStart(2, \"0\"))",
+                  "    .join(\"\");",
+                  "",
+                  "pm.collectionVariables.set(\"amount\", amount);",
+                  "pm.collectionVariables.set(\"timestamp\", timestamp);",
+                  "pm.collectionVariables.set(\"signature\", signature);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Signature header gaya\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headers[\"X-Signature\"]).to.be.a(\"string\");",
+                  "    pm.expect(body.headers[\"X-Signature\"].length).to.eql(64);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Timestamp",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": {{amount}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://httpbin.org/post",
+              "protocol": "https",
+              "host": [
+                "httpbin",
+                "org"
+              ],
+              "path": [
+                "post"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
@@ -406,6 +546,30 @@
     },
     {
       "key": "productID",
+      "value": ""
+    },
+    {
+      "key": "uniqueEmail",
+      "value": ""
+    },
+    {
+      "key": "checkIn",
+      "value": ""
+    },
+    {
+      "key": "checkOut",
+      "value": ""
+    },
+    {
+      "key": "amount",
+      "value": ""
+    },
+    {
+      "key": "timestamp",
+      "value": ""
+    },
+    {
+      "key": "signature",
       "value": ""
     }
   ]
