@@ -587,6 +587,70 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "12 - Product Schema AJV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const Ajv = require(\"ajv\");",
+                  "const ajv = new Ajv();",
+                  "",
+                  "const schema = {",
+                  "  type: \"object\",",
+                  "  required: [\"id\", \"title\", \"category\", \"price\", \"stock\", \"availabilityStatus\"],",
+                  "  properties: {",
+                  "    id: { type: \"integer\", minimum: 1 },",
+                  "    title: { type: \"string\", minLength: 1 },",
+                  "    category: { type: \"string\" },",
+                  "    price: { type: \"number\", minimum: 0 },",
+                  "    stock: { type: \"integer\", minimum: 0 },",
+                  "    availabilityStatus: {",
+                  "      type: \"string\",",
+                  "      enum: [\"In Stock\", \"Low Stock\", \"Out of Stock\"]",
+                  "    }",
+                  "  },",
+                  "  //additionalProperties: false",
+                  "};",
+                  "",
+                  "const validate = ajv.compile(schema);",
+                  "const body = pm.response.json();",
+                  "const valid = validate(body);",
+                  "",
+                  "pm.test(\"Product matches with schema\", function () {",
+                  "  pm.expect(valid, JSON.stringify(validate.errors)).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"price\": 1237\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
