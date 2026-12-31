@@ -69,3 +69,5 @@ Demo credentials (public, safe to commit):
 - Broke the schema on purpose (id as string) to see the error message — AJV reports exactly which field failed and why
 - This is the base of contract testing: if the backend changes the response shape, the test fails
 - Next: enum and additionalProperties on the product schema
+- Product schema with enum validation for availabilityStatus
+- additionalProperties: false catches extra fields (strict schema); commented it for flexible regression checks
